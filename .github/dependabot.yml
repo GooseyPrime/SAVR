@@ -76,31 +76,3 @@ updates:
     groups:
       e2e-minor-and-patch:
         update-types: [minor, patch]
-
-  # Protected reference folders (AGENTS.md): read-only after import and
-  # checked by Reference Integrity. Ignoring every dependency here also stops
-  # Dependabot security-update PRs, which honour ignore conditions; such PRs
-  # are what modified these manifests on main before.
-  - package-ecosystem: npm
-    directory: /SAVR-old/web
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
-    ignore:
-      - dependency-name: "*"
-
-  - package-ecosystem: npm
-    directory: /SAVR-old/mobile
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
-    ignore:
-      - dependency-name: "*"
-
-  - package-ecosystem: npm
-    directory: /savr-premium-mobile-app
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
-    ignore:
-      - dependency-name: "*"
