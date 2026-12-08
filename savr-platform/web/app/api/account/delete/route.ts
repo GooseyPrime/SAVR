@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { authenticateRequest } from '@/lib/middleware';
 import { getSupabaseAdmin } from '@/lib/supabase';
 import { getStripeInstance } from '@/lib/stripe';
+import { SUPPORT_EMAIL } from '@/lib/public-config';
 
 /**
  * POST /api/account/delete
@@ -48,7 +49,7 @@ export async function POST(request: NextRequest) {
   if (deleteError) {
     console.error('[account/delete] auth.admin.deleteUser failed:', deleteError);
     return NextResponse.json(
-      { error: 'Account deletion failed. Please contact support@savr.cam.' },
+      { error: `Account deletion failed. Please contact ${SUPPORT_EMAIL}.` },
       { status: 500 }
     );
   }

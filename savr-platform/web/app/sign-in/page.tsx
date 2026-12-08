@@ -5,6 +5,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
+import PasswordVisibilityButton from '@/components/PasswordVisibilityButton';
+import SiteFooter from '@/components/SiteFooter';
 import { trackCheckoutIntentIfReturning, hasRecentCheckoutIntent } from '@/lib/checkout';
 import { getSafeRelativeRedirect } from '@/lib/utils/authRedirect';
 
@@ -109,28 +111,10 @@ export default function SignInPage() {
     }
   };
 
-  const EyeIcon = ({ show }: { show: boolean }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
-      {show ? (
-        <>
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-          <circle cx="12" cy="12" r="3" />
-        </>
-      ) : (
-        <>
-          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
-          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
-          <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
-          <line x1="1" y1="1" x2="23" y2="23" />
-        </>
-      )}
-    </svg>
-  );
-
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <div className="flex items-center justify-center pt-28 pb-12 px-4 sm:px-6 lg:px-8">
+      <div className="flex-1 flex items-center justify-center pt-28 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full space-y-8 p-8 rounded-2xl" style={{ background: 'rgba(10, 10, 10, 0.7)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
           <div>
             <h2 className="text-center text-3xl font-bold text-foreground">
@@ -190,20 +174,17 @@ export default function SignInPage() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl px-4 py-3 pr-12 text-foreground outline-none transition-all duration-200 placeholder:text-foreground-muted"
+                    className="w-full rounded-xl px-4 py-3 pr-14 text-foreground outline-none transition-all duration-200 placeholder:text-foreground-muted"
                     style={{ background: 'rgba(20, 18, 16, 0.85)', border: `1px solid ${inputBorderColor}` }}
                     onFocus={(e) => e.target.style.borderColor = inputFocusBorderColor}
                     onBlur={(e) => e.target.style.borderColor = inputBorderColor}
                     placeholder="Enter your password"
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b7294] hover:text-foreground-muted transition-colors"
-                    tabIndex={-1}
-                  >
-                    <EyeIcon show={showPassword} />
-                  </button>
+                  <PasswordVisibilityButton
+                    show={showPassword}
+                    onToggle={() => setShowPassword((prev) => !prev)}
+                    controlsId="password"
+                  />
                 </div>
               </div>
             </div>
@@ -250,6 +231,8 @@ export default function SignInPage() {
           </div>
         </div>
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

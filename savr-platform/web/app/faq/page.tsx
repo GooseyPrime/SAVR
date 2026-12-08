@@ -1,13 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import Navbar from '@/components/Navbar';
+import FAQItem from '@/components/FAQItem';
+import SiteFooter from '@/components/SiteFooter';
+import SupportEmailLink from '@/components/SupportEmailLink';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 
 interface FAQCategory {
   title: string;
-  items: { question: string; answer: string }[];
+  items: { question: string; answer: ReactNode }[];
 }
 
 const FAQ_DATA: FAQCategory[] = [
@@ -72,7 +75,7 @@ const FAQ_DATA: FAQCategory[] = [
       {
         question: 'How does the 5-day free trial work?',
         answer:
-          'Every plan starts with a 5-day free trial with full access. Your payment method is collected at signup but you are not charged until the trial ends. Cancel anytime during the trial to avoid any charges.',
+          'Every plan starts with a 5-day free trial with full access. Checkout only asks for a card when an amount is due, and you are not charged until the trial ends. Cancel anytime during the trial to avoid any charges.',
       },
       {
         question: 'What is the difference between Basic and Pro?',
@@ -96,8 +99,12 @@ const FAQ_DATA: FAQCategory[] = [
       },
       {
         question: 'Can I get a refund?',
-        answer:
-          'We offer a 30-day money-back guarantee. If you are not satisfied, contact our support team for a full refund.',
+        answer: (
+          <>
+            We offer a 30-day money-back guarantee. If you are not satisfied,{' '}
+            <SupportEmailLink>contact our support team</SupportEmailLink> for a full refund.
+          </>
+        ),
       },
     ],
   },
@@ -126,8 +133,12 @@ const FAQ_DATA: FAQCategory[] = [
       },
       {
         question: 'Can I report a safety concern with a pet recipe?',
-        answer:
-          'Absolutely. If you believe a recipe contains an unsafe ingredient, please contact us immediately through the AI chat assistant or our support channel. We take every report seriously and will review and update our safety database as needed.',
+        answer: (
+          <>
+            Absolutely. If you believe a recipe contains an unsafe ingredient, please contact us immediately through the AI chat assistant or{' '}
+            <SupportEmailLink>our support channel</SupportEmailLink>. We take every report seriously and will review and update our safety database as needed.
+          </>
+        ),
       },
     ],
   },
@@ -156,8 +167,12 @@ const FAQ_DATA: FAQCategory[] = [
       },
       {
         question: 'Can I delete my data?',
-        answer:
-          'Yes. You can delete individual items, recipes, meal plans, and grocery lists at any time. For full account deletion, contact our support team.',
+        answer: (
+          <>
+            Yes. You can delete individual items, recipes, meal plans, and grocery lists at any time. For full account deletion,{' '}
+            <SupportEmailLink>contact our support team</SupportEmailLink>.
+          </>
+        ),
       },
     ],
   },
@@ -193,10 +208,10 @@ export default function FAQPage() {
   const chatHref = user ? '/chat' : '/sign-up?redirect=%2Fchat';
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
+      <div className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
         {/* Header */}
         <div className="text-center mb-16">
           <h2 className="text-sm font-semibold uppercase tracking-widest text-primary mb-4">
@@ -209,8 +224,8 @@ export default function FAQPage() {
             Everything you need to know about using SAVR. Can&apos;t find what you&apos;re looking for?{' '}
             <Link href={chatHref} className="text-primary hover:underline">
               Ask our AI assistant
-            </Link>
-            .
+            </Link>{' '}
+            or email <SupportEmailLink />.
           </p>
         </div>
 
@@ -237,50 +252,8 @@ export default function FAQPage() {
           ))}
         </div>
       </div>
-    </div>
-  );
-}
 
-function FAQItem({ question, answer }: { question: string; answer: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <div
-      className="rounded-xl overflow-hidden transition-all duration-200"
-      style={{
-        background: isOpen ? 'rgba(20, 18, 16, 0.85)' : 'rgba(20, 18, 16, 0.6)',
-        border: `1px solid ${isOpen ? 'var(--color-border-strong)' : 'rgba(255, 255, 255, 0.06)'}`,
-      }}
-    >
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-6 py-5 text-left flex justify-between items-center"
-      >
-        <span className="font-semibold text-foreground text-sm">{question}</span>
-        <svg
-          className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 ${
-            isOpen ? 'rotate-180' : ''
-          }`}
-          fill="none"
-          stroke="var(--color-foreground-muted)"
-          strokeWidth={2}
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-          />
-        </svg>
-      </button>
-      {isOpen && (
-        <div
-          className="px-6 pb-5 text-sm leading-relaxed"
-          style={{ color: 'var(--color-foreground-muted)' }}
-        >
-          {answer}
-        </div>
-      )}
+      <SiteFooter />
     </div>
   );
 }
