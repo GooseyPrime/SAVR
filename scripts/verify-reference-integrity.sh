@@ -18,6 +18,15 @@ REFERENCE_COMMIT="add8dd5c125ee27c6620897eec598d13920b4ce6"
 REFERENCE_DIRS=("SAVR-old" "savr-premium-mobile-app")
 DEFAULT_BRANCH="${DEFAULT_BRANCH:-main}"
 
+# Accept the strict snapshot match before comparing with main, which may be
+# divergent while this branch restores the imported reference folders.
+if git diff --quiet "${REFERENCE_COMMIT}" HEAD -- "${REFERENCE_DIRS[@]}"; then
+  echo "Verifying reference integrity against commit ${REFERENCE_COMMIT}"
+  echo ""
+  echo "✅  Both reference directories exactly match the pinned snapshot."
+  exit 0
+fi
+
 echo "Verifying reference integrity against commit ${REFERENCE_COMMIT}"
 echo ""
 
