@@ -60,16 +60,32 @@ test('PricingPeriodToggle marks only the active billing period as pressed', () =
 });
 
 test('PlanPrice renders only the selected period price, helper detail, and after-trial line', () => {
+  assert.equal(
+    getAfterTrialChargeLine('basic', 'yearly'),
+    "After your 5-day free trial, you'll be charged $49.99/year unless you cancel."
+  );
+  assert.equal(
+    getAfterTrialChargeLine('basic', 'monthly'),
+    "After your 5-day free trial, you'll be charged $4.99/month unless you cancel."
+  );
+  assert.equal(
+    getAfterTrialChargeLine('pro', 'yearly'),
+    "After your 5-day free trial, you'll be charged $99.99/year unless you cancel."
+  );
+  assert.equal(
+    getAfterTrialChargeLine('pro', 'monthly'),
+    "After your 5-day free trial, you'll be charged $9.99/month unless you cancel."
+  );
+
   const basicYearly = renderToStaticMarkup(
     React.createElement(PlanPrice, { tier: 'basic', period: 'yearly' })
   );
   assert.match(basicYearly, /\$49\.99/);
   assert.match(basicYearly, /\/ year/);
   assert.ok(basicYearly.includes(getPlanBillingDetail('yearly')));
-  assert.ok(
-    basicYearly.includes(
-      getAfterTrialChargeLine('basic', 'yearly').replace("'", '&#x27;')
-    )
+  assert.match(
+    basicYearly,
+    /After your 5-day free trial, you(?:&#x27;|')ll be charged \$49\.99\/year unless you cancel\./
   );
   assert.doesNotMatch(basicYearly, /\$4\.99/);
   assert.doesNotMatch(basicYearly, /Monthly billing/);
@@ -80,10 +96,9 @@ test('PlanPrice renders only the selected period price, helper detail, and after
   assert.match(basicMonthly, /\$4\.99/);
   assert.match(basicMonthly, /\/ month/);
   assert.ok(basicMonthly.includes(getPlanBillingDetail('monthly')));
-  assert.ok(
-    basicMonthly.includes(
-      getAfterTrialChargeLine('basic', 'monthly').replace("'", '&#x27;')
-    )
+  assert.match(
+    basicMonthly,
+    /After your 5-day free trial, you(?:&#x27;|')ll be charged \$4\.99\/month unless you cancel\./
   );
   assert.doesNotMatch(basicMonthly, /\$49\.99/);
   assert.doesNotMatch(basicMonthly, /Billed annually/);
@@ -92,10 +107,9 @@ test('PlanPrice renders only the selected period price, helper detail, and after
     React.createElement(PlanPrice, { tier: 'pro', period: 'yearly' })
   );
   assert.match(proYearly, /\$99\.99/);
-  assert.ok(
-    proYearly.includes(
-      getAfterTrialChargeLine('pro', 'yearly').replace("'", '&#x27;')
-    )
+  assert.match(
+    proYearly,
+    /After your 5-day free trial, you(?:&#x27;|')ll be charged \$99\.99\/year unless you cancel\./
   );
   assert.doesNotMatch(proYearly, /\$9\.99/);
 
@@ -103,10 +117,9 @@ test('PlanPrice renders only the selected period price, helper detail, and after
     React.createElement(PlanPrice, { tier: 'pro', period: 'monthly' })
   );
   assert.match(proMonthly, /\$9\.99/);
-  assert.ok(
-    proMonthly.includes(
-      getAfterTrialChargeLine('pro', 'monthly').replace("'", '&#x27;')
-    )
+  assert.match(
+    proMonthly,
+    /After your 5-day free trial, you(?:&#x27;|')ll be charged \$9\.99\/month unless you cancel\./
   );
   assert.doesNotMatch(proMonthly, /\$99\.99/);
 });
