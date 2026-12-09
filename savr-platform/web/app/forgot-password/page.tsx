@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
+import SiteFooter from '@/components/SiteFooter';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -41,9 +42,9 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
-      <div className="flex items-center justify-center pt-28 pb-12 px-4 sm:px-6 lg:px-8">
+      <div className="flex-1 flex items-center justify-center pt-28 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full space-y-8 p-8 rounded-2xl" style={{ background: 'rgba(10, 10, 10, 0.7)', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
           <div>
             <h2 className="text-center text-3xl font-bold text-foreground">
@@ -113,6 +114,8 @@ export default function ForgotPasswordPage() {
           )}
         </div>
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

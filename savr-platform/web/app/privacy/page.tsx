@@ -1,12 +1,13 @@
 import Navbar from '@/components/Navbar';
-import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
+import SupportEmailLink from '@/components/SupportEmailLink';
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       
-      <div className="container mx-auto px-4 pt-28 pb-16 max-w-4xl">
+      <div className="flex-1 container mx-auto px-4 pt-28 pb-16 max-w-4xl">
         <h1 className="text-5xl font-bold text-foreground mb-8">
           Privacy Policy
         </h1>
@@ -240,25 +241,14 @@ export default function PrivacyPage() {
             </p>
             <p className="mt-4">
               <strong>Email:</strong> privacy@savr.cam<br />
-              <strong>Support:</strong> support@savr.cam
+              <strong>Support:</strong> <SupportEmailLink />
             </p>
           </section>
         </div>
       </div>
 
       {/* Footer */}
-      <footer style={{ borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
-          <div className="flex items-center justify-center gap-6 mb-4">
-            <Link href="/pricing" className="text-sm text-foreground-muted hover:text-primary transition-colors">Pricing</Link>
-            <Link href="/faq" className="text-sm text-foreground-muted hover:text-primary transition-colors">FAQ</Link>
-            <Link href="/terms" className="text-sm text-foreground-muted hover:text-primary transition-colors">Terms</Link>
-          </div>
-          <p className="text-sm text-foreground-muted">
-            &copy; {new Date().getFullYear()} SAVR. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

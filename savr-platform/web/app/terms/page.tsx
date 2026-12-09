@@ -1,12 +1,14 @@
 import Navbar from '@/components/Navbar';
-import Link from 'next/link';
+import SiteFooter from '@/components/SiteFooter';
+import SupportEmailLink from '@/components/SupportEmailLink';
+import { formatPlanPrice, REFUND_GUARANTEE_DAYS } from '@/lib/public-config';
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-background">
       <Navbar />
       
-      <div className="container mx-auto px-4 pt-28 pb-16 max-w-4xl">
+      <div className="flex-1 container mx-auto px-4 pt-28 pb-16 max-w-4xl">
         <h1 className="text-5xl font-bold text-foreground mb-8">
           Terms and Conditions
         </h1>
@@ -51,7 +53,7 @@ export default function TermsPage() {
             </ul>
           </section>
 
-          <section>
+          <section id="subscription-and-payment">
             <h2 className="text-3xl font-bold text-foreground mt-8 mb-4">
               4. Subscription and Payment
             </h2>
@@ -59,12 +61,12 @@ export default function TermsPage() {
               SAVR offers two paid subscription tiers:
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Basic:</strong> $4.99/month or $49.99/year — core inventory, recipe, and meal-plan features with monthly usage limits</li>
-              <li><strong>Pro:</strong> $9.99/month or $99.99/year — unlimited access plus the AI cooking assistant, ad-free experience, and priority support</li>
+              <li><strong>Basic:</strong> {formatPlanPrice('basic', 'monthly')}/month or {formatPlanPrice('basic', 'yearly')}/year — core inventory, recipe, and meal-plan features with monthly usage limits</li>
+              <li><strong>Pro:</strong> {formatPlanPrice('pro', 'monthly')}/month or {formatPlanPrice('pro', 'yearly')}/year — unlimited access plus the AI cooking assistant, ad-free experience, and priority support</li>
             </ul>
             <p className="mt-4">
               Subscriptions are billed on a recurring monthly or annual basis. You may cancel your subscription at any time. 
-              Refunds are subject to our 30-day money-back guarantee policy for new subscriptions.
+              Refunds are subject to our {REFUND_GUARANTEE_DAYS}-day money-back guarantee policy for new subscriptions.
             </p>
           </section>
 
@@ -207,25 +209,14 @@ export default function TermsPage() {
               For questions about these Terms and Conditions, please contact us at:
             </p>
             <p className="mt-2">
-              Email: support@savr.cam
+              Email: <SupportEmailLink />
             </p>
           </section>
         </div>
       </div>
 
       {/* Footer */}
-      <footer style={{ borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
-          <div className="flex items-center justify-center gap-6 mb-4">
-            <Link href="/pricing" className="text-sm text-foreground-muted hover:text-primary transition-colors">Pricing</Link>
-            <Link href="/faq" className="text-sm text-foreground-muted hover:text-primary transition-colors">FAQ</Link>
-            <Link href="/privacy" className="text-sm text-foreground-muted hover:text-primary transition-colors">Privacy</Link>
-          </div>
-          <p className="text-sm text-foreground-muted">
-            &copy; {new Date().getFullYear()} SAVR. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

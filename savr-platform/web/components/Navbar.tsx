@@ -5,10 +5,18 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useAuth } from '@/contexts/AuthContext';
 import { usePathname } from 'next/navigation';
+import { SUPPORT_MAILTO } from '@/lib/public-config';
 
-const publicLinks = [
+interface NavLinkItem {
+  href: string;
+  label: string;
+  external?: boolean;
+}
+
+const publicLinks: readonly NavLinkItem[] = [
   { href: '/pricing', label: 'Pricing' },
   { href: '/faq', label: 'FAQ' },
+  { href: SUPPORT_MAILTO, label: 'Contact', external: true },
 ];
 
 const appPrimaryLinks = [
@@ -126,22 +134,32 @@ export default function Navbar() {
           </Link>
 
           <div className="hidden lg:flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[rgba(20,26,23,0.88)] p-1">
-            {(user ? appPrimaryLinks : publicLinks).map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={navLinkClass(href)}
-                style={
-                  isActivePath(pathname, href)
-                    ? {
-                        background: 'var(--color-primary)',
-                      }
-                    : undefined
-                }
-              >
-                {label}
-              </Link>
-            ))}
+            {(user ? appPrimaryLinks : publicLinks).map((item) =>
+              'external' in item && item.external ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={navLinkClass(item.href)}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={navLinkClass(item.href)}
+                  style={
+                    isActivePath(pathname, item.href)
+                      ? {
+                          background: 'var(--color-primary)',
+                        }
+                      : undefined
+                  }
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </div>
 
           <div className="hidden lg:flex items-center gap-3">
@@ -235,6 +253,14 @@ export default function Navbar() {
                         <ChevronRightIcon />
                       </Link>
                     ))}
+                    <a
+                      href={SUPPORT_MAILTO}
+                      onClick={() => setMenuOpen(false)}
+                      className={secondaryLinkClass(SUPPORT_MAILTO)}
+                    >
+                      <span>Contact</span>
+                      <ChevronRightIcon />
+                    </a>
                   </div>
                   <button
                     onClick={handleLogout}
@@ -247,17 +273,29 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="space-y-3">
-                {publicLinks.map(({ href, label }) => (
-                  <Link
-                    key={href}
-                    href={href}
-                    onClick={() => setMenuOpen(false)}
-                    className={secondaryLinkClass(href)}
-                  >
-                    <span>{label}</span>
-                    <ChevronRightIcon />
-                  </Link>
-                ))}
+                {publicLinks.map(({ href, label, external }) =>
+                  external ? (
+                    <a
+                      key={href}
+                      href={href}
+                      onClick={() => setMenuOpen(false)}
+                      className={secondaryLinkClass(href)}
+                    >
+                      <span>{label}</span>
+                      <ChevronRightIcon />
+                    </a>
+                  ) : (
+                    <Link
+                      key={href}
+                      href={href}
+                      onClick={() => setMenuOpen(false)}
+                      className={secondaryLinkClass(href)}
+                    >
+                      <span>{label}</span>
+                      <ChevronRightIcon />
+                    </Link>
+                  )
+                )}
                 <Link href="/sign-in" onClick={() => setMenuOpen(false)} className={secondaryLinkClass('/sign-in')}>
                   <span>Sign In</span>
                   <ChevronRightIcon />
